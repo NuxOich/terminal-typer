@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Typer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <div id="current" class="current-word">
+            
+        </div>
+        <div class="input-word">
+            <input id="user-word" type="text" placeholder="Введите слово">
+        </div>
+        <div class="timer">
+            <span id="seconds">5</span>
+            <img id="reset-btn" src="src/img/reset-svgrepo-com.svg" alt="Reset Button">
+        </div>
+        <div class="score">
+            <span>Score</span>:<span id="user-score">0</span>
+        </div>
+    </div>
+
+    <script src="src/script.js"></script>
+</body>
+</html>

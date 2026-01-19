@@ -1,0 +1,122 @@
+@charset "UTF-8";
+@keyframes scanline {
+  0% {
+    top: -60%;
+  }
+  100% {
+    top: 60%;
+  }
+}
+* {
+  font-family: "Fira Code", sans-serif;
+}
+
+body {
+  background-color: #050505;
+  background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%; /* Эффект сканирующих линий */
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden; /* Убираем скролл, так как у нас приложение на один экран */
+}
+body::before, body:after {
+  content: "";
+  position: fixed;
+  width: 80vw;
+  height: 80vh;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(250px);
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+body::before {
+  background: #FF0055;
+  top: 40%;
+  left: 40%;
+}
+body::after {
+  background: #00F3FF;
+  bottom: 40%;
+  right: 40%;
+}
+
+.container {
+  position: relative;
+  overflow: hidden; /* Чтобы линия не вылезала за границы рамки */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 11, 16, 0.7); /* Темная подложка с прозрачностью 70% */
+  backdrop-filter: blur(12px) saturate(150%); /* Размытие + усиление цветов фона */
+  border: 1px solid rgba(0, 243, 255, 0.3); /* Тонкая неоновая рамка */
+  border-radius: 4px;
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.1);
+}
+.container::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(rgba(0, 243, 255, 0) 0%, rgba(0, 243, 255, 0.03) 50%, rgba(0, 243, 255, 0) 100%);
+  animation: scanline 8s linear infinite alternate;
+}
+.container .current-word {
+  font-size: 3rem;
+}
+.container .input-word input {
+  padding: 0.8rem 2rem;
+  background-color: rgba(10, 11, 16, 0.7);
+  outline: none;
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  border-radius: 5px;
+  color: white;
+}
+.container .input-word input:focus {
+  border: 1px solid rgba(255, 0, 85, 0.8);
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+}
+.container .timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.container .timer img {
+  width: 1.8rem;
+  height: auto;
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+.container .timer span {
+  font-size: 2.5rem;
+}
+.container .timer img:hover {
+  background-color: rgba(65, 69, 90, 0.4);
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+}
+.container .score {
+  font-variant-numeric: tabular-nums;
+}
+.container .score span {
+  display: inline-block;
+  font-size: 1.3rem;
+}
+.container .score span:last-child {
+  padding: 0 10px;
+}
+
+/*# sourceMappingURL=style.css.map */
